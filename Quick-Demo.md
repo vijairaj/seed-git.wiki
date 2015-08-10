@@ -1,6 +1,7 @@
 Quick demo of using the built executables
 -----------------------------------------
-Please run the below executables from the build directory
+
+[![asciicast](https://asciinema.org/a/24770.png)](https://asciinema.org/a/24770)
 
 ### Initialize the git database
     ./init-db
