@@ -1,12 +1,12 @@
 # Current directory cache
 The data structure of the current directory cache `.dircache/index` is defined in [cache.h](https://github.com/vijairaj/seed-git/blob/seed-annotated/cache.h#L25)
 
-| [Cache Header](#CacheHeader)         | 
-|--------------------------------------|
-| [Cache Entry](#CacheEntry) 1         |
-| [Cache Entry](#CacheEntry) 2         |
-| ...                                  |
-| [Cache Entry](#CacheEntry) 3         |
+| [Cache Header](#cache-header)         | 
+|---------------------------------------|
+| [Cache Entry](#cache-entry) 1         |
+| [Cache Entry](#cache-entry) 2         |
+| ...                                   |
+| [Cache Entry](#cache-entry) 3         |
 
 ## Cache Header
     struct cache_header {
@@ -32,9 +32,9 @@ The data structure of the current directory cache `.dircache/index` is defined i
     };
 
 # Object database
-| [Object Header](#ObjectHeader) |
-|--------------------------------|
-| [Object Data](#ObjectData)      |
+| [Object Header](#object-header)  |
+|----------------------------------|
+| [Object Data](#object-data)      |
 
 ## Object Header
 | Name                | Value                        |
