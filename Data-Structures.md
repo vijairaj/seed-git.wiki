@@ -44,7 +44,7 @@ Please note that the entire data structure is **deflated with zlib** before stor
 | **object type**     | `blob` or `tree` or `commit` |
 | **space**           | `' '`                        |
 | **object size**     | `"NNNN"`                     |
-| **null terminator** | `'\\0'`                      |
+| **null terminator** | `'\0'`                       |
 
 ## Object Data
 Object data varies according to the type of the object stored. There are three types of objects:
