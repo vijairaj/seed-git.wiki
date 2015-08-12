@@ -50,7 +50,7 @@ Please note that the entire data structure is **deflated with zlib** before stor
 Object data varies according to the type of the object stored. There are three types of objects:
   1. [blob](#blob)
   2. [tree](#tree)
-  3. [commit](#commit)
+  3. [commit](#commit--changeset)
 
 ## Sample
   1. `blob NNNN\0[N Bytes blob data]`
