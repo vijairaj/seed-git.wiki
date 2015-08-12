@@ -41,10 +41,10 @@ Please note that the entire data structure is **deflated with zlib** before stor
 ## Object Header
 | Name                | Value                        |
 |---------------------|------------------------------|
-| **object type**     | "blob" or "tree" or "commit" |
-| **space**           | " "                          |
-| **object size**     | "NNNN"                       |
-| **null terminator** | '\\0'                        |
+| **object type**     | `blob` or `tree` or `commit` |
+| **space**           | `" "`                        |
+| **object size**     | `"NNNN"`                     |
+| **null terminator** | `'\\0'`                      |
 
 ## Object Data
 Object data varies according to the type of the object stored. There are three types of objects:
@@ -66,6 +66,24 @@ no other attributes.  No name associations, no permissions.  It is
 purely a blob of data (i.e. normally "file contents").
 
 ## tree
+### Data structure
+| [File Info](#file-info) 1        | 
+|----------------------------------|
+| [File Info](#file-info) 2        | 
+| [File Info](#file-info) 3        | 
+| [File Info](#file-info) 4        | 
+| ...                              |
+
+#### File info
+| Name               |    Value                                                                          |
+|--------------------|-----------------------------------------------------------------------------------|
+| mode               | ASCII value of [`stat.st_mode`](http://man7.org/linux/man-pages/man2/stat.2.html)   |
+| space              | `' '`                                                                               |
+| filename           | File name                                                                           |
+| null               | `'\0'`                                                                              |
+| sha1               | 20 byte SHA1 of the above file                                                    |
+
+### Description
 A tree object is a list of permission/name/blob data, sorted by name.  In other
 words the tree object is uniquely determined by the set contents, and so
 two separate but identical trees will always share the exact same object. 
@@ -85,6 +103,15 @@ that the blob stayed the same.  However, renames with data changes need
 a smarter "diff" implementation. 
 
 ## commit / changeset
+### Data structure
+    tree <sha1-of-tree>\n
+    [parent <sha1-of-parent>\n]*
+    author <author-gecos> <author-email> <authored-date>\n
+    committer <committer-gecos> <committer-email> <committed-date>\n\n
+
+    <commit-message>
+
+### Description
 The "changeset" object is an object that introduces the
 notion of history into the picture.  In contrast to the other objects,
 it doesn't just describe the physical state of a tree, it describes how
