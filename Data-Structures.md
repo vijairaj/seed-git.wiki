@@ -53,9 +53,9 @@ Object data varies according to the type of the object stored. There are three t
   3. [commit](#commit--changeset)
 
 ## Sample
-  1. `blob NNNN\0[N Bytes blob data]`
-  2. `tree NNNN\0[N Bytes tree data]`
-  3. `commit NNNN\0[N Bytes commit data]`
+  1. `blob`    ` `    `NNNN`    `\0`    [`[N Bytes blob data]`](#blob)
+  2. `tree`    ` `    `NNNN`    `\0`    [`[N Bytes tree data]`](#tree)
+  3. `commit`    ` `    `NNNN`    `\0`    [`[N Bytes commit data]`](#commit--changeset)
 
 ## blob
 A "blob" object is nothing but a binary blob of data, and doesn't
@@ -104,12 +104,15 @@ a smarter "diff" implementation.
 
 ## commit / changeset
 ### Data structure
-    tree <sha1-of-tree>\n
-    [parent <sha1-of-parent>\n]*
-    author <author-gecos> <author-email> <authored-date>\n
-    committer <committer-gecos> <committer-email> <committed-date>\n\n
+`tree`  ` `  *`sha1-of-tree`*<br/>
+[`parent`  ` `  *`sha1-of-parent`*]\*<br/>
+`author`  ` `  *`author-gecos`*  ` `  *`<author-email>`*  ` `  *`authored-date`*<br/>
+`committer`  ` `  *`committer-gecos`*  ` `  *`<committer-email>`*  ` `  *`committed-date`*<br/>
+` `<br/>
+`<commit-message.........................................`<br/>
+`.......................................................>`<br/>
 
-    <commit-message>
+
 
 ### Description
 The "changeset" object is an object that introduces the
