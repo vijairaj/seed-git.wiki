@@ -42,7 +42,7 @@ Please note that the entire data structure is **deflated with zlib** before stor
 | Name                | Value                        |
 |---------------------|------------------------------|
 | **object type**     | `blob` or `tree` or `commit` |
-| **space**           | `" "`                        |
+| **space**           | `' '`                        |
 | **object size**     | `"NNNN"`                     |
 | **null terminator** | `'\\0'`                      |
 
